@@ -1,0 +1,14 @@
+[project]
+name = "civitai-comfy-nodes-offline"
+description = "Offline-ready, memory-guarded repackaging of civitai_comfy_nodes with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/civitai-comfy-nodes-offline"
+Upstream = "https://github.com/civitai/civitai_comfy_nodes"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "civitai_comfy_nodes (Offline)"
+Icon = ""
