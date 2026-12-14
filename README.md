@@ -1,25 +1,20 @@
-# civitai comfy nodes
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="Civitai Comfy Nodes · 按版本选择基础模型与配套微调权重"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 按 Civitai 模型编号和版本号或本地文件名选择基础模型和 LoRA。基础模型加载器输出模型、CLIP 和 VAE，LoRA 加载器可分别调整模型与文本编码器的强度。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["选择本地基础模型"] --> B["载入配套的LoRA"] --> C["分别调整两路强度"] --> D["送入文本编码与采样"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![选择本地基础模型 → 载入配套的LoRA → 分别调整两路强度 → 送入文本编码与采样](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.3**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install civitai-comfy-nodes-offline@1.0.3 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install civitai-comfy-nodes-offline@1.0.3 --mode local --no-deps --ex
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,17 +39,7 @@ comfy node install civitai-comfy-nodes-offline@1.0.3 --mode local --no-deps --ex
 
 工作流标识 `CivitAI_Checkpoint_Loader`　·　菜单 `CivitAI/Loaders`
 
-```mermaid
-flowchart LR
-    N["CivitAI Checkpoint Loader"]
-    A["ckpt_air · STRING<br/>ckpt_name · COMBO"] -->|必填| N
-    B["api_key · STRING<br/>download_chunks · INT<br/>download_path · COMBO"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CLIP<br/>VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CivitAI Checkpoint Loader · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -73,17 +58,7 @@ flowchart LR
 
 工作流标识 `CivitAI_Lora_Loader`　·　菜单 `CivitAI/Loaders`
 
-```mermaid
-flowchart LR
-    N["CivitAI Lora Loader"]
-    A["model · MODEL<br/>clip · CLIP<br/>lora_air · STRING<br/>lora_name · COMBO<br/>另有 2 项"] -->|必填| N
-    B["api_key · STRING<br/>download_chunks · INT<br/>download_path · COMBO"] -->|可选| N
-    N -->|输出| Z["MODEL<br/>CLIP"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![CivitAI Lora Loader · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -98,6 +73,10 @@ flowchart LR
 | 可选 | `download_path` | `COMBO` | 下拉选项 |
 | 输出 1 | `MODEL` | `MODEL` | 扩散模型 |
 | 输出 2 | `CLIP` | `CLIP` | 文本编码器 |
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
